@@ -1640,7 +1640,7 @@
     const m = makeMaterials(THREE);
     const k = makeKit(L, m, st.disposables);
     const { box, flow, group } = k;
-    scene.fog = new THREE.Fog(0x07090c, 7, 22);
+    scene.fog = new THREE.Fog(0x071224, 7, 22);
 
     scene.add(new THREE.HemisphereLight(0x9fb6cc, 0x0a0c10, 0.35));
     const key = new THREE.DirectionalLight(0xffffff, 1.3);
@@ -1650,11 +1650,11 @@
     warm.position.set(-2.5, 2.6, 2);
     scene.add(warm);
 
-    const floorMat = new THREE.MeshStandardMaterial({ color: 0x0e1217, metalness: 0.7, roughness: 0.35 });
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x0c1a30, metalness: 0.7, roughness: 0.35 });
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), floorMat);
     floor.rotation.x = -Math.PI / 2;
     scene.add(floor);
-    const grid = new THREE.GridHelper(40, 80, AMBER, 0x1d242d);
+    const grid = new THREE.GridHelper(40, 80, AMBER, 0x1a2c4a);
     grid.material.transparent = true;
     grid.material.opacity = 0.18;
     grid.position.y = 0.002;
@@ -1669,7 +1669,7 @@
     const OW = door.userData.size.w * scale;
     const OH = door.userData.size.h * scale;
     const WH = 5, WW = 14;
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x1a2028, metalness: 0.6, roughness: 0.5, map: brushed(THREE, '#3a424c', true) });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x152845, metalness: 0.55, roughness: 0.5, map: brushed(THREE, '#3a4a63', true) });
     scene.add(box((WW - OW) / 2, WH, 0.3, wallMat, -(OW / 2 + (WW - OW) / 4), WH / 2, 0));
     scene.add(box((WW - OW) / 2, WH, 0.3, wallMat, OW / 2 + (WW - OW) / 4, WH / 2, 0));
     scene.add(box(OW, WH - OH, 0.3, wallMat, 0, OH + (WH - OH) / 2, 0));

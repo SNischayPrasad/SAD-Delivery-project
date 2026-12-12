@@ -282,12 +282,13 @@
           <div class="hero-shade" aria-hidden="true"></div>
           <div class="wrap hero-content" id="hero-content">
             <button class="chip chip-glass" data-announce>${icon('shield')} BFRC certified <span class="dot"></span> Trusted. Certified. Reliable.</button>
-            <h1><span class="eyebrow">Welcome to</span><span class="h1-main">Steel Access<br><em>Doors</em></span></h1>
+            <h1><span class="eyebrow">Steel Access Doors &middot; Hyderabad</span><span class="h1-main">Clean room solutions,<br><em>engineered in steel.</em></span></h1>
             <p class="lead">${esc(home.welcome)}</p>
             <div class="actions">
               <a class="btn btn-amber" href="#/products">Explore products ${icon('arrow')}</a>
               <a class="btn btn-ghost" href="${company.brochure}" target="_blank" rel="noopener">${icon('download')} Download brochure</a>
             </div>
+            <ul class="hero-trust">${home.stats.map((s) => `<li><b>${s.value}${s.suffix}</b><span>${esc(s.label)}</span></li>`).join('')}</ul>
           </div>
           <div class="hero-inside" id="hero-inside" aria-hidden="true">
             <div>
@@ -734,6 +735,7 @@
   }
 
   function initTilt() {
+    return; // flat, professional cards: no tilt
     if (!finePointer || reducedMotion) return;
     $$('[data-tilt]', app).forEach((el) => {
       const move = (e) => {
